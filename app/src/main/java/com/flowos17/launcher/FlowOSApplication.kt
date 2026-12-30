@@ -17,6 +17,8 @@ class FlowOSApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // Proses :crash jangan menjalankan startup lagi (mencegah loop crash)
+        if (Application.getProcessName().endsWith(":crash")) return
         installCrashHandler()
         laminarEngine = LaminarFlowEngine(applicationContext)
     }

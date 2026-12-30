@@ -25,7 +25,7 @@ import kotlin.math.roundToInt
  */
 class LaminarFlowEngine(private val context: Context) {
 
-    private val _deviceMetrics = MutableStateFlow(profileDevice(PerformanceTier.AUTO))
+    private val _deviceMetrics = MutableStateFlow(computeMetrics(PerformanceTier.AUTO))
     val deviceMetrics: StateFlow<DeviceMetrics> = _deviceMetrics.asStateFlow()
 
     private val _liveFps = MutableStateFlow(60f)
@@ -43,6 +43,12 @@ class LaminarFlowEngine(private val context: Context) {
     }
 
     fun profileDevice(requestedTier: PerformanceTier): DeviceMetrics {
+        val metrics = computeMetrics(requestedTier)
+        _deviceMetrics.value = metrics
+        return metrics
+    }
+
+    private fun computeMetrics(requestedTier: PerformanceTier): DeviceMetrics {
         val rt = Runtime.getRuntime()
         val heapUsedMb = ((rt.totalMemory() - rt.freeMemory()) / (1024L * 1024L)).toInt().coerceAtLeast(1)
         val heapMaxMb = (rt.maxMemory() / (1024L * 1024L)).toInt().coerceAtLeast(64)
@@ -111,7 +117,6 @@ class LaminarFlowEngine(private val context: Context) {
                 resolvedTier = if (requestedTier == PerformanceTier.AUTO) PerformanceTier.FEATHER else requestedTier
             )
         }
-        _deviceMetrics.value = metrics
         return metrics
     }
 
