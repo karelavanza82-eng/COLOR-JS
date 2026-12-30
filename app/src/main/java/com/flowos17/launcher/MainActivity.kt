@@ -50,7 +50,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import com.flowos17.launcher.data.AppRepository
 import com.flowos17.launcher.data.LauncherPrefs
 import com.flowos17.launcher.data.SystemStatusRepository
